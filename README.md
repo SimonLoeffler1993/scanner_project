@@ -55,7 +55,7 @@ Ist er verbunden, erreicht man die **Konfigurationsseite** unter `http://<IP des
 | Modus | trigger | Erkannte Etiketten | Wirkung |
 |---|---|---|---|
 | Fertigstellen | 1 | nur Service-Etiketten | Der Ski wird im Skiservice Center ausgewählt und nach dem Countdown fertig gestellt |
-| Bindung prüfen | 2 | Service- und Verleih-Etiketten | Die Bindung wird auf geprüft gesetzt. Beim Service-Ski muss ein Bindungscheck beauftragt sein, beim Verleih-Material muss ein Ski dabei sein |
+| Bindung prüfen | 2 | Service- und Verleih-Etiketten | Die Bindung wird auf geprüft gesetzt. Beim Service-Ski muss ein Bindungscheck beauftragt sein. Beim Verleih geht jedes Material, egal ob Ski, Schuh oder Stock erfasst sind; die Abhol-Mail geht raus, wenn alle geprüft sind |
 | Bearbeitung | 0 | – | noch ohne Funktion |
 
 Welche Art von Etikett gescannt wurde, erkennt das Backend an der URL im QR-Code: `…/skiservice/anzeigen/…` für Service, `…/saisonverleih/anzeigen/…` für Verleih.
@@ -208,7 +208,7 @@ Die serielle Ausgabe zeigt u. a. `[USB]` (Scanner erkannt), `[SCAN]` (gescannter
 | „API testen“ meldet einen TLS-Fehler | Bei https: Namen statt IP eintragen (das Zertifikat gilt nur für den Namen), DNS im Laden prüfen, Zertifikat muss von Let's Encrypt sein. Sonst http:// auf den API-Port verwenden |
 | Im Center „getrennt“ | LED am Scanner ansehen. Grün kurz = WLAN, lila = API. Sonst Strom und Name prüfen |
 | Im Center nicht in der Liste | Der Scanner hat sich noch nie gemeldet: Server-Adresse prüfen. Firmware vor dieser Version erscheint erst nach dem ersten Scan |
-| Scan blinkt rot | Modus prüfen: Fertigstellen nimmt nur Service-Etiketten. Bindung prüfen braucht einen beauftragten Bindungscheck bzw. Verleih-Material mit Ski. Details in der seriellen Ausgabe |
+| Scan blinkt rot | Modus prüfen: Fertigstellen nimmt nur Service-Etiketten. Bindung prüfen braucht beim Service-Ski einen beauftragten Bindungscheck. Details in der seriellen Ausgabe |
 | Kein Serial Monitor | COM-Port nutzen, nicht den USB-Port |
 | Falsche Zeichen (ü, ä, ö) | NS-91 auf deutsches Tastaturlayout umprogrammieren |
 | Scan kommt ohne Enter | Per Programmierbarcode das Enter-Suffix am NS-91 aktivieren |
